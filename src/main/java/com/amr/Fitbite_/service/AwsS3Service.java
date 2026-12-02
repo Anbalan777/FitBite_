@@ -1,11 +1,13 @@
-package com.amr.Fitbite_.Configuration.service;
+package com.amr.Fitbite_.service;
 
+import com.amr.Fitbite_.Entity.FoodEntity;
+import com.amr.Fitbite_.Repository.FoodRepository;
+import com.amr.Fitbite_.request.FoodRequest;
+import com.amr.Fitbite_.request.FoodResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
@@ -20,11 +22,14 @@ public class AwsS3Service implements FoodService{
 
 
     private final S3Client s3Client;
+    private final FoodRepository foodRepository;
+
 
     private String bucket_name="fitbite-food";
-    public AwsS3Service(S3Client s3Client)
+    public AwsS3Service(S3Client s3Client, FoodRepository foodRepository)
     {
         this.s3Client=s3Client;
+        this.foodRepository = foodRepository;
     }
     @Override
     public String uploadFile(MultipartFile file) {
@@ -46,5 +51,40 @@ public class AwsS3Service implements FoodService{
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,"An Error Occured while uploading file");
         }
         return UID ;
+    }
+
+    @Override
+    public FoodResponse addFood(MultipartFile file, FoodRequest foodRequest) {
+        FoodEntity newfoodEntity= convertofoodEntity(foodRequest);
+        String imgUrl=uploadFile(file);
+        newfoodEntity.setImageUrl(imgUrl);
+        newfoodEntity =foodRepository.save(newfoodEntity);
+
+        return convertoresponse(newfoodEntity);
+    }
+
+    FoodEntity convertofoodEntity(FoodRequest request)
+    {
+        return FoodEntity.builder()
+                .name(request.getName())
+                .description(request.getDescription())
+
+                .price(request.getPrice())
+                .category(request.getCategory())
+
+                .build();
+    }
+
+    private FoodResponse convertoresponse(FoodEntity entity) {
+       return  FoodResponse.builder()
+                .id(entity.getId())
+                .name(entity.getName())
+                .description(entity.getDescription())
+                .category(entity.getCategory())
+                .imageUrl(entity.getImageUrl())
+
+                .price(entity.getPrice())
+                .build();
+
     }
 }

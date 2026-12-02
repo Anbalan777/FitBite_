@@ -3,20 +3,17 @@ package com.amr.Fitbite_.controller;
 
 import com.amr.Fitbite_.request.FoodRequest;
 import com.amr.Fitbite_.request.FoodResponse;
-import com.amr.Fitbite_.service.AwsS3Service;
 import com.amr.Fitbite_.service.FoodService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-import software.amazon.awssdk.thirdparty.jackson.core.JsonProcessingException;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.exc.ValueInstantiationException;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/foods")
@@ -57,6 +54,34 @@ public class FoodController {
                 .body(response);
     }
 
+    @GetMapping("/readfoods") // get all documents
+    public List<FoodResponse> readFoods()
+    {
+        return foodService.readfoods();
+    }
+
+
+    @GetMapping("/{id}") // get single document
+    public ResponseEntity<FoodResponse> readfood(@PathVariable("id") String id)
+    {
+        FoodResponse rp=foodService.readFood(id);
+        if(rp!=null)
+        return ResponseEntity.status(HttpStatus.CREATED)
+
+                .body(rp);
+        else    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+
+                .body(rp);
+    }
+
+
+//
+//
+//    @GetMapping("/{id}")
+//    public FoodResponse readfoods(@PathVariable("id") String id)
+//    {
+//        return foodService.readFood(id);
+//    }
 
 
 

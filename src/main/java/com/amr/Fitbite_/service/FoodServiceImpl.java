@@ -14,11 +14,16 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 
 @Service
-public class AwsS3Service implements FoodService{
+public class FoodServiceImpl implements FoodService{
 
 
     private final S3Client s3Client;
@@ -26,7 +31,7 @@ public class AwsS3Service implements FoodService{
 
 
     private String bucket_name="fitbite-food";
-    public AwsS3Service(S3Client s3Client, FoodRepository foodRepository)
+    public FoodServiceImpl(S3Client s3Client, FoodRepository foodRepository)
     {
         this.s3Client=s3Client;
         this.foodRepository = foodRepository;
@@ -63,7 +68,22 @@ public class AwsS3Service implements FoodService{
         return convertoresponse(newfoodEntity);
     }
 
-    FoodEntity convertofoodEntity(FoodRequest request)
+    @Override
+    public List<FoodResponse> readfoods() {
+
+        List<FoodEntity>  databaseEntries=foodRepository.findAll();
+        return  databaseEntries.stream().map(data->convertoresponse(data)).collect(Collectors.toList());
+    }
+
+    @Override
+    public FoodResponse readFood(String id) {
+        FoodEntity foodEntity=foodRepository.findById(id).orElseThrow(()-> new RuntimeException("Food not found for this id "+id));
+//        return (FoodResponse) Stream.of(foodEntity).map(object->convertoresponse(object));
+        return convertoresponse(foodEntity);
+
+    }
+
+    private FoodEntity convertofoodEntity(FoodRequest request)
     {
         return FoodEntity.builder()
                 .name(request.getName())
@@ -87,4 +107,6 @@ public class AwsS3Service implements FoodService{
                 .build();
 
     }
+
+
 }

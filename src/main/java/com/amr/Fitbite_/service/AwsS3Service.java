@@ -68,7 +68,7 @@ public class AwsS3Service implements FoodService{
         return FoodEntity.builder()
                 .name(request.getName())
                 .description(request.getDescription())
-
+                .nutrition(request.getNutrition())
                 .price(request.getPrice())
                 .category(request.getCategory())
 
@@ -82,7 +82,7 @@ public class AwsS3Service implements FoodService{
                 .description(entity.getDescription())
                 .category(entity.getCategory())
                 .imageUrl(entity.getImageUrl())
-
+               .nutrition(entity.getNutrition())
                 .price(entity.getPrice())
                 .build();
 

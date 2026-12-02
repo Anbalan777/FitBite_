@@ -22,6 +22,6 @@ public class FoodResponse {
     private  String  imageUrl;
 
     private String category;
-////
-//    private Nutrition nutrition;
+//
+    private Nutrition nutrition;
 }

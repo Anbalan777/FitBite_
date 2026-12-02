@@ -21,7 +21,7 @@ public class FoodRequest {
 
     private String category;
 
-//    private Nutrition nutrition;
+    private Nutrition nutrition;
 
 
 }

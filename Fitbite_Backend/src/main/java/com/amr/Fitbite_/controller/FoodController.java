@@ -45,9 +45,9 @@ public class FoodController {
         try{
             foodRequest=mapper.readValue(foodString,FoodRequest.class);
         }
-        catch (Exception js)
-        {
-            throw  new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid Json format");
+        catch (Exception js) {
+            js.printStackTrace();
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid Json format: " + js.getMessage());
         }
         FoodResponse response=foodService.addFood(file,foodRequest);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -61,27 +61,26 @@ public class FoodController {
     }
 
 
-    @GetMapping("/{id}") // get single document
+    @GetMapping("/readfood/{id}") // get single document
     public ResponseEntity<FoodResponse> readfood(@PathVariable("id") String id)
     {
-        FoodResponse rp=foodService.readFood(id);
-        if(rp!=null)
-        return ResponseEntity.status(HttpStatus.CREATED)
 
-                .body(rp);
-        else    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity.status(HttpStatus.CREATED).body(foodService.readFood(id));
 
-                .body(rp);
+
+    }
+
+    @DeleteMapping("/deletefood/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public boolean deletefood(@PathVariable  String id)
+    {
+         foodService.deleteFood(id);
+         return true;
     }
 
 
-//
-//
-//    @GetMapping("/{id}")
-//    public FoodResponse readfoods(@PathVariable("id") String id)
-//    {
-//        return foodService.readFood(id);
-//    }
+
+
 
 
 

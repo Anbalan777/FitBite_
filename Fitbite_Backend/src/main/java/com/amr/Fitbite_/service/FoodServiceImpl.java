@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
@@ -81,6 +82,26 @@ public class FoodServiceImpl implements FoodService{
 //        return (FoodResponse) Stream.of(foodEntity).map(object->convertoresponse(object));
         return convertoresponse(foodEntity);
 
+    }
+    // Need to write verification code for is file delete or not
+    @Override
+    public boolean deletefile(String filename) {
+
+        DeleteObjectRequest deleteObjectRequest=DeleteObjectRequest
+                .builder()
+                .bucket(bucket_name)
+                .key(filename).build();
+        s3Client.deleteObject(deleteObjectRequest);
+        return true;
+    }
+
+    @Override
+    public void deleteFood(String id) {
+        FoodResponse response=readFood(id);
+        foodRepository.deleteById(id);
+        System.out.println(response.getImageUrl());
+        String filename =response.getImageUrl().replace("https://fitbite-food.s3.amazonaws.com/","");
+        deletefile(filename);
     }
 
     private FoodEntity convertofoodEntity(FoodRequest request)

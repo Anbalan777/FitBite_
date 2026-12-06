@@ -5,6 +5,7 @@ import AddFood from './pages/AddFood/AddFood'
 import ListFood from './pages/ListFood/ListFood'
 import Orders from './pages/Orders/Orders'
 import Menubar from './components/Menubar/Menubar'
+import {ToastContainer} from 'react-toastify'
 
 const App = () => {
     const [sidebarOpen, setSidebarOpen] = React.useState(false);
@@ -18,6 +19,7 @@ const App = () => {
                <Sidebar  setSidebarOpen={setSidebarOpen}/>  
             <div id="page-content-wrapper">
                <Menubar toggleSidebar={toggleSidebar} />
+               <ToastContainer/>
          
                   
               

@@ -17,7 +17,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/foods")
-
+@CrossOrigin("*")
 public class FoodController {
 
     @Autowired
@@ -77,6 +77,16 @@ public class FoodController {
          foodService.deleteFood(id);
          return true;
     }
+
+    @DeleteMapping("/dall")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public boolean dall()
+    {
+
+        foodService.deleteFoodAll();
+        return  true;
+    }
+
 
 
 

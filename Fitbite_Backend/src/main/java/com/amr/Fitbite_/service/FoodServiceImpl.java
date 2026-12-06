@@ -90,8 +90,10 @@ public class FoodServiceImpl implements FoodService{
         DeleteObjectRequest deleteObjectRequest=DeleteObjectRequest
                 .builder()
                 .bucket(bucket_name)
+
                 .key(filename).build();
         s3Client.deleteObject(deleteObjectRequest);
+
         return true;
     }
 
@@ -103,6 +105,8 @@ public class FoodServiceImpl implements FoodService{
         String filename =response.getImageUrl().replace("https://fitbite-food.s3.amazonaws.com/","");
         deletefile(filename);
     }
+
+
 
     private FoodEntity convertofoodEntity(FoodRequest request)
     {

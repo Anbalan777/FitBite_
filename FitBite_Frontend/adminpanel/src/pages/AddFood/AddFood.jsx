@@ -125,6 +125,7 @@
                       name="name"
                       value={data.name}
                       onChange={onChangeHandler}
+                      placeholder="E.g., Grilled Chicken Salad"
                     />
                   </div>
 
@@ -136,6 +137,7 @@
                     <textarea
                       className="form-control"
                       id="description"
+                      placeholder="E.g., A delicious high-protein meal made with fresh ingredients, perfect for muscle growth and recovery."
                       rows="5"
                       required
                       name="description"
@@ -152,6 +154,7 @@
                       id="category"
                       required
                       name="category"
+                      placeholder="Select a category"
                       value={data.category}
                       onChange={onChangeHandler}
                     >
@@ -170,6 +173,7 @@
                       className="form-control"
                       id="price"
                       required
+                      placeholder="E.g., 12.99"
                       name="price"
                       value={data.price}
                       onChange={onChangeHandler}

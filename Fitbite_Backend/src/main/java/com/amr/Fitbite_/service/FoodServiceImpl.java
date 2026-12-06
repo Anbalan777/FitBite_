@@ -106,7 +106,16 @@ public class FoodServiceImpl implements FoodService{
         deletefile(filename);
     }
 
+    @Override
+    public void deleteFoodAll() {
+       readfoods().stream().map(food ->
+               food.getImageUrl().replace("https://fitbite-food.s3.amazonaws.com/",""))
+               .forEach(imageKey -> this.deletefile(imageKey));;
 
+        foodRepository.deleteAll();
+
+
+    }
 
     private FoodEntity convertofoodEntity(FoodRequest request)
     {

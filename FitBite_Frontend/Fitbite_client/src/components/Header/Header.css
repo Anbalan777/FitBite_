@@ -1,9 +1,14 @@
 
 /* Main Header Container */
+/*imporant for the static layout pattern  */
 .mc {
-    width: auto;
-    margin: 20px;
+    width: 100%;
+    margin: 0 auto;
     border-radius: 12px;
+    max-width: 1200px;
+    
+
+    padding: 20px 0;
 }
 
 /* Header Content */

@@ -1,12 +1,77 @@
-.explore-menu-list-item {
-    min-width: 150px;
-    flex-shrink: 0;
+.explore-menu {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+#para
+{
+    margin: 10px 10px;
+}
+/* Food category row */
+.explore-menu-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    gap: 40px;
+
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none;
 }
 
+.explore-menu-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual category */
+.explore-menu-list-item {
+    flex: 0 0 150px;
+    min-width: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* Food images */
 .explore-menu-image {
     width: 120px;
     height: 120px;
-    object-fit: cover;
+
+    object-fit: contain;
     border-radius: 50%;
+
     display: block;
+}
+
+/* Food names */
+.explore-menu-list-item p {
+    width: 100%;
+    margin-top: 10px;
+
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #747474;
+}
+
+/* Scroll arrows */
+.scroll-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+    color: #747474;
+    transition: color 0.2s;
+}
+
+.scroll-icon:hover {
+    color: tomato;
 }

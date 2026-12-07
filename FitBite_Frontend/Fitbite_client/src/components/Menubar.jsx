@@ -1,6 +1,7 @@
 import React from "react";
 import { assets } from "../assets/assets";
 import "./menubar/Menubar.css";
+import { Link } from "react-router-dom";
 
 const Menubar = () => {
   return (
@@ -25,13 +26,14 @@ const Menubar = () => {
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link active"  href="#">Home</a>
+                            <Link className="nav-link" to="/home">Home</Link>
+
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">Explore</a>
+              <Link className="nav-link" to="/explore">Explore</Link>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#">Contact Us</a>
+               <Link className="nav-link" to="/contact">Contact us</Link>
             </li>
       
            

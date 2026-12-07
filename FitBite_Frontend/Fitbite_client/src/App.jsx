@@ -1,9 +1,15 @@
 import React from 'react'
+import Menubar from './components/Menubar'
+import { Routes } from 'react-router-dom'
 
 const App = () => {
   return (
     <div>
-      <h1>asdf</h1>
+      <Menubar/>
+      <Routes>
+
+      </Routes>
+     
     </div>
   )
 }

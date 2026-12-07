@@ -1,0 +1,12 @@
+.explore-menu-list-item {
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+.explore-menu-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}

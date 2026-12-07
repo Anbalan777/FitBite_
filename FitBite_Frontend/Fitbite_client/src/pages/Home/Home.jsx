@@ -1,10 +1,12 @@
 import React from 'react'
-
+import Header from '../../components/Header/Header'
+import ExploreMenu from '../../components/ExploreMenu/ExploreMenu'
 const Home = () => {
   return (
-    <div style={{ color:'white'}}>
-      Home
-    </div>
+  <main className='mc'>
+       <Header/>
+       <ExploreMenu/>
+  </main>
   )
 }
 

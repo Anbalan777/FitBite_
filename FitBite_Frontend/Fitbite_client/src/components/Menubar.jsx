@@ -2,6 +2,7 @@ import React from "react";
 import { assets } from "../assets/assets";
 import "./menubar/Menubar.css";
 import { Link } from "react-router-dom";
+ import { CalendarClock } from "lucide-react";
 
 const Menubar = () => {
   return (
@@ -35,7 +36,14 @@ const Menubar = () => {
             <li className="nav-item">
                <Link className="nav-link" to="/contact">Contact us</Link>
             </li>
-      
+            <li className="nav-item">
+
+<Link className="nav-link" to="/mealscheduler">
+    <CalendarClock size={18} />
+    Meal Scheduler
+</Link>
+            </li>
+ 
            
           </ul>
 

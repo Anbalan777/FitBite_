@@ -93,7 +93,7 @@ public class FoodServiceImpl implements FoodService{
 
                 .key(filename).build();
         s3Client.deleteObject(deleteObjectRequest);
-
+        System.out.println(filename+"deleted");
         return true;
     }
 

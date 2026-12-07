@@ -146,7 +146,7 @@ body {
 
   border: 2px dashed #adb5bd;
   border-radius: 10px;
-  background: #f8f9fa;
+  background: #33373a;
 
   cursor: pointer;
   transition: all 0.3s ease;
@@ -155,7 +155,8 @@ body {
 
 .mb-3:has(input[type="file"]) label[for="image"]:hover {
   border-color: #198754;
-  background: #e9f7ef;
+  background: #223819;
+ 
   
   
 }
@@ -261,4 +262,291 @@ body {
 }
 .nutrition-section {
   padding: 15px;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+#wrapper,
+#page-content-wrapper {
+  background-color: #121212;
+  min-height: 100vh;
+}
+
+#page-content-wrapper {
+  width: 100%;
+}
+
+:root {
+  --bg-main: #121212;
+  --bg-card: #1e1e1e;
+  --bg-nav: #181818;
+  --border: #2c2c2c;
+  --text: #e0e0e0;
+  --accent: #00c853;
+}
+
+html,
+body,
+#root,
+#wrapper,
+#page-content-wrapper {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-main) !important;
+  color: var(--text);
+}
+
+#page-content-wrapper {
+  width: 100%;
+}
+
+/* Sidebar */
+#sidebar-wrapper,
+#sidebar-wrapper .list-group,
+#sidebar-wrapper .list-group-item,
+#sidebar-wrapper .sidebar-heading {
+  background-color: var(--bg-nav) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+#sidebar-wrapper .list-group-item:hover {
+  background-color: #262626 !important;
+  color: var(--accent) !important;
+}
+
+/* Menubar / navbar */
+.navbar,
+.navbar-light,
+.bg-light,
+.bg-white {
+  background-color: var(--bg-nav) !important;
+  border-color: var(--border) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar-light .navbar-nav .nav-link,
+.text-dark {
+  color: var(--text) !important;
+}
+
+/* Cards, forms, tables */
+.card {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.form-control,
+.form-select
+.dark {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+  color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(0, 200, 83, 0.25);
+}
+
+.form-control::placeholder {
+  color: #888;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.btn-primary:hover {
+  background-color: #00a844;
+  border-color: #00a844;
+  color: #000;
+}
+
+hr {
+  border-color: var(--border);
+}
+#wrapper {
+  min-height: 100vh;
+  align-items: stretch; /* children stretch to the full height */
+}
+
+#sidebar-wrapper {
+  min-height: 100vh;
+  height: 100%;
+}
+
+/* ---------- Sidebar animation ---------- */
+
+/* 1. Sidebar slides in when the page loads, and slides open/closed on toggle */
+#sidebar-wrapper {
+  transition: margin-left 0.35s ease, width 0.35s ease;
+  animation: sidebarIn 0.5s ease both;
+}
+
+@keyframes sidebarIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* 2. Each list item fades and slides in, one after another */
+#sidebar-wrapper .list-group-item {
+  position: relative;
+  border-left: 4px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease,
+              padding-left 0.25s ease, border-color 0.25s ease;
+  animation: itemIn 0.45s ease both;
+}
+
+#sidebar-wrapper .list-group-item:nth-child(1) { animation-delay: 0.10s; }
+#sidebar-wrapper .list-group-item:nth-child(2) { animation-delay: 0.20s; }
+#sidebar-wrapper .list-group-item:nth-child(3) { animation-delay: 0.30s; }
+#sidebar-wrapper .list-group-item:nth-child(4) { animation-delay: 0.40s; }
+#sidebar-wrapper .list-group-item:nth-child(5) { animation-delay: 0.50s; }
+
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* 3. Hover: item moves right, accent bar appears, icon grows */
+#sidebar-wrapper .list-group-item:hover {
+  background-color: #262626 !important;
+  color: #00c853 !important;
+  padding-left: 1.6rem;
+  border-left-color: #00c853;
+}
+
+#sidebar-wrapper .list-group-item i,
+#sidebar-wrapper .list-group-item .bi {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+#sidebar-wrapper .list-group-item:hover i,
+#sidebar-wrapper .list-group-item:hover .bi {
+  transform: scale(1.25) rotate(-6deg);
+}
+
+/* 4. Active (current page) item */
+#sidebar-wrapper .list-group-item.active,
+#sidebar-wrapper a.active {
+  background-color: #1f2a22 !important;
+  color: #00c853 !important;
+  border-left-color: #00c853;
+}
+
+/* 5. Click effect */
+#sidebar-wrapper .list-group-item:active {
+  transform: scale(0.97);
+}
+
+/* 6. Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  #sidebar-wrapper,
+  #sidebar-wrapper .list-group-item {
+    animation: none;
+    transition: none;
+  }
+}
+/* Top navbar */
+#page-content-wrapper > nav,
+.navbar,
+.navbar-expand-lg,
+.navbar.bg-light,
+.navbar.bg-white {
+  background-color: #181818 !important;
+  border-bottom: 1px solid #2c2c2c !important;
+  color: #e0e0e0 !important;
+  --bs-navbar-color: #e0e0e0;
+  --bs-navbar-hover-color: #00c853;
+  --bs-navbar-brand-color: #e0e0e0;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar a,
+.navbar span {
+  color: #e0e0e0 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar a:hover {
+  color: #00c853 !important;
+} 
+/* Menu (hamburger) button */
+.navbar button,
+.navbar .btn {
+  background: transparent !important;
+  border: 1px solid #2c2c2c !important;
+  color: #e0e0e0 !important;
+  border-radius: 10px;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.navbar button:hover,
+.navbar .btn:hover {
+  background-color: #262626 !important;
+  border-color: #00c853 !important;
+  box-shadow: 0 0 10px rgba(0, 200, 83, 0.35);
+}
+
+.bi-list {
+  display: inline-block;
+  font-size: 1.6rem;
+  transition: transform 0.35s ease, color 0.25s ease;
+}
+
+/* hover: icon rotates and grows */
+.navbar button:hover .bi-list,
+.navbar .btn:hover .bi-list {
+  transform: rotate(90deg) scale(1.15);
+  color: #00c853;
+}
+
+/* click: icon squeezes */
+.navbar button:active .bi-list,
+.navbar .btn:active .bi-list {
+  transform: rotate(180deg) scale(0.85);
+}
+
+/* optional: gentle pulse so users notice the menu button */
+@keyframes listPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+.navbar .bi-list {
+  animation: listPulse 2.5s ease-in-out infinite;
+}
+.navbar button:hover .bi-list {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bi-list,
+  .navbar button {
+    animation: none !important;
+    transition: none !important;
+  }
 }

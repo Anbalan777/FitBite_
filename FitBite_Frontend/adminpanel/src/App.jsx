@@ -7,20 +7,21 @@ import Orders from './pages/Orders/Orders'
 import Menubar from './components/Menubar/Menubar'
 import {ToastContainer} from 'react-toastify'
 
+
 const App = () => {
     const [sidebarOpen, setSidebarOpen] = React.useState(false);
     const toggleSidebar = () => {
         setSidebarOpen(!sidebarOpen);
     }
   return (
-   <div          className={`d-flex ${sidebarOpen ? 'sb-sidenav-toggled' : ''}`} id="wrapper">
+   <div          className={`d-flex ${sidebarOpen ? 'sb-sidenav-toggled' : ''}`} id="wrapper"data-bs-theme="dark">
     
               
                <Sidebar  setSidebarOpen={setSidebarOpen}/>  
             <div id="page-content-wrapper">
                <Menubar toggleSidebar={toggleSidebar} />
-               <ToastContainer/>
-         
+                  <ToastContainer theme="dark" />
+           
                   
               
                 <div className="container-fluid">
